@@ -1,9 +1,9 @@
 package main
 
 import (
-	"fmt"
 	"log"
 
+	"github.com/metadata-driven/editor"
 	"github.com/metadata-driven/starter/models"
 )
 
@@ -24,10 +24,7 @@ func run() error {
 		return err
 	}
 
-	return app.ExecuteReadOnly(nil, func(ctx *models.Context) {
-		users, countries := ctx.Users(), ctx.Countries()
-		fmt.Println(models.Meta.Title())
-		fmt.Printf("  %-10s %3d\n", users.Model().SetTitle(), users.Count())
-		fmt.Printf("  %-10s %3d\n", countries.Model().SetTitle(), countries.Count())
-	})
+	const addr = "127.0.0.1:8080"
+	log.Print("Open http://" + addr)
+	return editor.ListenAndServe(app, addr)
 }

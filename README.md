@@ -1,51 +1,54 @@
 # MDD Starter
 
-A Go project template with two models, **User** and **Country**. Edit
-[models/meta.yaml](models/meta.yaml) to define your data and generate the
-typed Go API with [MDD](https://github.com/metadata-driven/mdd).
+A small Go app for editing **users** and **countries** in your browser.
+One [metadata file](models/meta.yaml) defines the models for both the
+[web editor](https://github.com/metadata-driven/editor) and the
+[generated Go API](https://github.com/metadata-driven/mdd).
 
 [Use this template](https://github.com/metadata-driven/starter/generate) ·
 [Download ZIP](https://github.com/metadata-driven/starter/archive/refs/heads/main.zip)
 
 ## Run it
 
-With **Go 1.24 or newer**, open the project directory and run
+With **Go 1.26 or newer**, open the project directory and run
 
 ```sh
 go run .
 ```
 
-```text
-MDD Starter
-  Users        0
-  Countries  249
-```
+Open [127.0.0.1:8080](http://127.0.0.1:8080). Choose **Users → Add**, enter
+a login, write a short bio and pick a country. Save the profile, then open
+**Countries** to edit a country name or flag.
 
-The generated Go files are included. The first run downloads Go modules
-and creates `starter.json` in your working directory. Avatars are stored under
-`uploads/`. Both paths are ignored by Git. No database server is required.
+The generated models and editor assets are included. The first run downloads
+Go modules and creates `starter.json` in the working directory. Avatars go in
+`uploads/`. Git ignores both paths. No database server is required.
+
+> The editor listens on the loopback interface and has no sign-in screen.
+> Keep it local. User passwords are for your application and do not restrict
+> access to the editor.
 
 ## How it works
 
 | Model | Fields |
 | --- | --- |
-| `User` | `login`, `name`, `created`, `type`, `active`, `ava`, `country`, `address` |
+| `User` | `login`, `password`, `name`, `created`, `type`, `active`, `ava`, `bio`, `country`, `address` |
 | `Country` | `code`, `title`, `icon` |
 
-[main.go](main.go) opens the app, initializes the countries and prints the
-record counts. [InitCountries](models/app_init.go) loads the
-[country and territory list](models/countries.go) only when the set is empty.
-The records are editable. Look them up by their unique two-letter code.
-To start with an empty list, remove the call to `models.InitCountries`.
+[main.go](main.go) opens the app, initializes the countries and starts the
+editor. [InitCountries](models/app_init.go) loads
+[249 countries and territories](models/countries.go) only when the list is
+empty. To start with an empty list, remove the call to `models.InitCountries`.
 
 New users are active and have type `user` by default. MDD fills `created`
 on the first write. The `admin` enum value is available as
 `models.Enums.User.Type.Admin`. Your application decides what each type can do.
 
-## Add your first user
+## Create a profile from Go
 
-In `main.go`, insert this transaction after country initialization and before
-the read-only summary.
+To add a sample user on startup, insert this transaction in [main.go](main.go)
+after country initialization and before the editor starts. Later runs keep
+any changes you made in the editor.
 
 ```go
 if err := app.Execute(nil, func(ctx *models.Context) {
@@ -53,14 +56,33 @@ if err := app.Execute(nil, func(ctx *models.Context) {
     if alice.IsNew() {
         uk := ctx.Countries().Filter("code", "GB").MustFind()
         alice.SetName("Alice").SetCountry(uk).SetAddress("London")
+        alice.SetBio("I collect old maps.\nI live in London.")
     }
 }); err != nil {
     return err
 }
 ```
 
-Run `go run .` again. The unique login identifies the same user on subsequent
-runs. Inside a transaction, `alice.Country().Title()` returns `United Kingdom`.
+## Manage passwords from Go
+
+Profiles start without a password. The editor hides the hash and rejects
+password changes through its API. To set or change a password, pass it to
+`SetPassword` inside a write transaction. For example, add this function to
+[main.go](main.go) and call it for an existing login.
+
+```go
+func setPassword(app *models.App, login, password string) error {
+    return app.Execute(nil, func(ctx *models.Context) {
+        user := ctx.Users().Filter("login", login).MustFind()
+        user.SetPassword(password)
+    })
+}
+```
+
+Use `user.CheckPassword(candidate)` inside a transaction to verify a password.
+It returns `false` if the user has no password. [SetPassword](models/password.go)
+rejects empty passwords and stores a 16-byte random salt followed by a 32-byte
+Argon2id hash in the binary `password` field.
 
 ## Make it yours
 

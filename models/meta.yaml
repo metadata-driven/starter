@@ -2,10 +2,14 @@
 # Application models, data structures, storage and presentation.
 # https://github.com/metadata-driven/spec
 mdd: 1.0
-revision: 1.0.0
+revision: 1.1.0
 
 name: starter
 title: MDD Starter
+icon: 'layers; background:#2569bb; color:#fff'
+
+webeditor:
+  intro: Open Users to create a profile or Countries to edit the country list.
 
 sources:
   - name: main
@@ -15,7 +19,10 @@ sources:
 
 models:
   - name: user
+    icon: user
     set: users
+    set_icon: users
+    set_description: Profiles, roles and contact details
     to_title: '@{{login}}'
     to_description: '{{name}}'
     to_icon: '{{type.icon}}'
@@ -24,6 +31,10 @@ models:
       - name: login
         type: string(25)
         index: unique
+
+      - name: password
+        title: Password hash
+        type: binary(48)
 
       - name: name
         type: string(50)
@@ -53,6 +64,11 @@ models:
         type: file
         source: files
 
+      - name: bio
+        title: Bio
+        type: string
+        multiline: true
+
       - name: country
         type: country
         lookup: 'from(countries) order(title)'
@@ -62,7 +78,9 @@ models:
         multiline: true
 
   - name: country
+    icon: globe
     set: countries
+    set_description: Country codes, names and flags
     to_title: '{{title}}'
     to_icon: '{{icon}}'
 
