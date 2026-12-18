@@ -46,6 +46,7 @@ models:
 
       - name: created
         type: datetime
+        index: regular
 
       - name: type
         type: enum
