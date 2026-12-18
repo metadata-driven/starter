@@ -17,8 +17,8 @@ go run .
 ```
 
 Open [127.0.0.1:8080](http://127.0.0.1:8080). Choose **Users → Add**, enter
-a login, write a short bio and pick a country. Save the profile, then open
-**Countries** to edit a country name or flag.
+a login, write a short bio and choose a language and country. Save the profile,
+then open **Countries** to edit a country name or flag.
 
 The generated models and editor assets are included. The first run downloads
 Go modules and creates `starter.json` in the working directory. Avatars go in
@@ -32,7 +32,7 @@ Go modules and creates `starter.json` in the working directory. Avatars go in
 
 | Model | Fields |
 | --- | --- |
-| `User` | `login`, `password`, `name`, `created`, `type`, `active`, `ava`, `bio`, `country`, `address` |
+| `User` | `login`, `password`, `name`, `created`, `type`, `active`, `ava`, `bio`, `language`, `country`, `address` |
 | `Country` | `code`, `title`, `icon` |
 
 [main.go](main.go) opens the app, initializes the countries and starts the
@@ -43,6 +43,10 @@ empty. To start with an empty list, remove the call to `models.InitCountries`.
 New users are active and have type `user` by default. MDD fills `created`
 on the first write. The `admin` enum value is available as
 `models.Enums.User.Type.Admin`. Your application decides what each type can do.
+
+The `language` enum stores the user's preferred language. New profiles default
+to English (`en`). To select Russian (`ru`) in Go, call
+`user.SetLanguage(models.Enums.User.Language.Ru)`.
 
 ## Create a profile from Go
 

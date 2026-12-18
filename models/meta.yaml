@@ -2,7 +2,7 @@
 # Application models, data structures, storage and presentation.
 # https://github.com/metadata-driven/spec
 mdd: 1.0
-revision: 1.1.0
+revision: 1.2.0
 
 name: starter
 title: MDD Starter
@@ -68,6 +68,17 @@ models:
         title: Bio
         type: string
         multiline: true
+
+      - name: language
+        type: enum
+        default_value: en
+        items:
+          - name: en
+            id: 1
+            title: English
+          - name: ru
+            id: 2
+            title: Русский
 
       - name: country
         type: country

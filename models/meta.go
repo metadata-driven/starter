@@ -26,6 +26,7 @@ var Models struct {
 		Active   meta.Attribute
 		Ava      meta.Attribute
 		Bio      meta.Attribute
+		Language meta.Attribute
 		Country  meta.Attribute
 		Address  meta.Attribute
 		ID       meta.Attribute
@@ -45,6 +46,11 @@ var Enums struct {
 			meta.Enum
 			User  meta.EnumItem
 			Admin meta.EnumItem
+		}
+		Language struct {
+			meta.Enum
+			En meta.EnumItem
+			Ru meta.EnumItem
 		}
 	}
 } // mdd:generated
