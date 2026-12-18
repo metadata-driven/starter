@@ -32,27 +32,27 @@ Go modules and creates `starter.json` in the working directory. Avatars go in
 
 | Model | Fields |
 | --- | --- |
-| `User` | `login`, `password`, `name`, `created`, `type`, `active`, `ava`, `bio`, `language`, `country`, `address` |
+| `User` | `login`, `password_hash`, `name`, `created`, `type`, `active`, `ava`, `bio`, `language`, `country`, `address` |
 | `Country` | `code`, `title`, `icon` |
 
-[main.go](main.go) opens the app, initializes the countries and starts the
-editor. [InitCountries](models/app_init.go) loads
-[249 countries and territories](models/countries.go) only when the list is
-empty. To start with an empty list, remove the call to `models.InitCountries`.
+[models/app_init.go](models/app_init.go) contains the startup code and data
+for 249 countries and territories. It fills the list only when empty.
+You can delete this file after the first successful run. Existing countries
+stay in the database and new databases will start with an empty list.
 
 New users are active and have type `user` by default. MDD fills `created`
 on the first write. The `admin` enum value is available as
 `models.Enums.User.Type.Admin`. Your application decides what each type can do.
 
-The `language` enum stores the user's preferred language. New profiles default
-to English (`en`). To select Russian (`ru`) in Go, call
-`user.SetLanguage(models.Enums.User.Language.Ru)`.
+The `language` enum defaults to 🇬🇧 English. The editor also offers
+🇷🇺 Русский, 🇨🇳 中文, 🇯🇵 日本語, 🇪🇸 Español, 🇫🇷 Français and 🇩🇪 Deutsch.
+To select Japanese in Go, call `user.SetLanguage(models.Enums.User.Language.Ja)`.
 
 ## Create a profile from Go
 
 To add a sample user on startup, insert this transaction in [main.go](main.go)
-after country initialization and before the editor starts. Later runs keep
-any changes you made in the editor.
+before the editor starts. The example uses the default country list and
+preserves any changes you make to the profile on later runs.
 
 ```go
 if err := app.Execute(nil, func(ctx *models.Context) {
@@ -84,9 +84,10 @@ func setPassword(app *models.App, login, password string) error {
 ```
 
 Use `user.CheckPassword(candidate)` inside a transaction to verify a password.
-It returns `false` if the user has no password. [SetPassword](models/password.go)
-rejects empty passwords and stores a 16-byte random salt followed by a 32-byte
-Argon2id hash in the binary `password` field.
+It returns `false` if the user has no password. [SetPassword](models/user.go)
+rejects empty passwords, generates a fresh 16-byte salt and stores it with
+the 32-byte Argon2id hash in `password_hash`. Pass the password directly to
+`SetPassword` and `CheckPassword`. Both methods handle hashing internally.
 
 ## Make it yours
 
@@ -103,7 +104,7 @@ go run .
 
 [generate.go](models/generate.go) runs the generator from the MDD version
 pinned in `go.mod`. It updates declarations marked `// mdd:generated`.
-Keep your own methods in the `models` package alongside the generated code.
+Keep each model’s methods in its own file, such as [models/user.go](models/user.go).
 
 [Metadata specification](https://github.com/metadata-driven/spec/blob/main/specification.md) ·
 [Go runtime guide](https://github.com/metadata-driven/mdd/blob/main/docs/runtime.md) ·

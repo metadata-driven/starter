@@ -2,7 +2,7 @@
 # Application models, data structures, storage and presentation.
 # https://github.com/metadata-driven/spec
 mdd: 1.0
-revision: 1.2.0
+revision: 1.3.0
 
 name: starter
 title: MDD Starter
@@ -32,7 +32,8 @@ models:
         type: string(25)
         index: unique
 
-      - name: password
+      - name: password_hash
+        previous_name: password
         title: Password hash
         type: binary(48)
 
@@ -76,9 +77,31 @@ models:
           - name: en
             id: 1
             title: English
+            icon: 🇬🇧
           - name: ru
             id: 2
             title: Русский
+            icon: 🇷🇺
+          - name: zh
+            id: 3
+            title: 中文
+            icon: 🇨🇳
+          - name: ja
+            id: 4
+            title: 日本語
+            icon: 🇯🇵
+          - name: es
+            id: 5
+            title: Español
+            icon: 🇪🇸
+          - name: fr
+            id: 6
+            title: Français
+            icon: 🇫🇷
+          - name: de
+            id: 7
+            title: Deutsch
+            icon: 🇩🇪
 
       - name: country
         type: country

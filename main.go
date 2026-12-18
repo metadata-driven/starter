@@ -20,8 +20,10 @@ func run() error {
 	}
 	defer app.Close()
 
-	if err := app.Execute(nil, models.InitCountries); err != nil {
-		return err
+	if initializer, ok := any(app).(interface{ Init() error }); ok {
+		if err := initializer.Init(); err != nil {
+			return err
+		}
 	}
 
 	const addr = "127.0.0.1:8080"

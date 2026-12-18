@@ -18,18 +18,18 @@ var Meta = meta.MustParseYAML(mddMetaYAML).Bind(&Models, &Enums, &Domains, &Sour
 var Models struct {
 	User struct {
 		meta.Model
-		Login    meta.Attribute
-		Password meta.Attribute
-		Name     meta.Attribute
-		Created  meta.Attribute
-		Type     meta.Attribute
-		Active   meta.Attribute
-		Ava      meta.Attribute
-		Bio      meta.Attribute
-		Language meta.Attribute
-		Country  meta.Attribute
-		Address  meta.Attribute
-		ID       meta.Attribute
+		Login        meta.Attribute
+		PasswordHash meta.Attribute
+		Name         meta.Attribute
+		Created      meta.Attribute
+		Type         meta.Attribute
+		Active       meta.Attribute
+		Ava          meta.Attribute
+		Bio          meta.Attribute
+		Language     meta.Attribute
+		Country      meta.Attribute
+		Address      meta.Attribute
+		ID           meta.Attribute
 	}
 	Country struct {
 		meta.Model
@@ -51,6 +51,11 @@ var Enums struct {
 			meta.Enum
 			En meta.EnumItem
 			Ru meta.EnumItem
+			Zh meta.EnumItem
+			Ja meta.EnumItem
+			Es meta.EnumItem
+			Fr meta.EnumItem
+			De meta.EnumItem
 		}
 	}
 } // mdd:generated
