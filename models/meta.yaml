@@ -1,0 +1,78 @@
+# MDD (Metadata-Driven Development) configuration
+# Application models, data structures, storage and presentation.
+# https://github.com/metadata-driven/spec
+mdd: 1.0
+revision: 1.0.0
+
+name: starter
+title: MDD Starter
+
+sources:
+  - name: main
+    conn: 'json:./starter.json'
+  - name: files
+    conn: 'file:./uploads'
+
+models:
+  - name: user
+    set: users
+    to_title: '@{{login}}'
+    to_description: '{{name}}'
+    to_icon: '{{type.icon}}'
+
+    attrs:
+      - name: login
+        type: string(25)
+        index: unique
+
+      - name: name
+        type: string(50)
+
+      - name: created
+        type: datetime
+
+      - name: type
+        type: enum
+        default_value: user
+        items:
+          - name: user
+            id: 1
+            title: User
+            icon: 👤
+          - name: admin
+            id: 2
+            title: Administrator
+            icon: 👑
+
+      - name: active
+        type: bool
+        default_value: true
+
+      - name: ava
+        title: Avatar
+        type: file
+        source: files
+
+      - name: country
+        type: country
+        lookup: 'from(countries) order(title)'
+
+      - name: address
+        type: string
+        multiline: true
+
+  - name: country
+    set: countries
+    to_title: '{{title}}'
+    to_icon: '{{icon}}'
+
+    attrs:
+      - name: code
+        type: string(2)
+        index: unique
+
+      - name: title
+        type: string(100)
+
+      - name: icon
+        type: string(8)
