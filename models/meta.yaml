@@ -8,12 +8,17 @@ name: starter
 title: MDD Starter
 icon: 'layers; background:#2569bb; color:#fff'
 
+# Open http://127.0.0.1:8080 to edit records.
 webeditor:
   intro: Open Users to create a profile or Countries to edit the country list.
+  # auth:
+  #   - admin: 'basic:your-password'
 
 sources:
   - name: main
     conn: 'json:./starter.json'
+    # PostgreSQL requires a registered MDD driver.
+    # conn: 'postgres://starter@localhost:5432/starter'
   - name: files
     conn: 'file:./uploads'
 
