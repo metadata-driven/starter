@@ -21,7 +21,7 @@ a login, write a short bio and choose a language and country. Save the profile,
 then open **Countries** to edit a country name or flag.
 
 The generated models and editor assets are included. The first run downloads
-Go modules and creates `profiles.json` in the working directory. Avatars go in
+Go modules and creates `mdd-db.json` in the working directory. Avatars go in
 `uploads/`. Git ignores both paths. No database server is required.
 
 > By default, the editor listens on the loopback interface without authentication.

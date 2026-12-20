@@ -16,7 +16,7 @@ webeditor:
 
 sources:
   - name: main
-    conn: 'json:./profiles.json'
+    conn: 'json:./mdd-db.json'
     # For PostgreSQL, add import _ "github.com/metadata-driven/mdd/driver/postgres"
     # in main.go and run go mod tidy.
     # conn: 'postgres://user@localhost:5432/db'
