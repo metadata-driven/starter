@@ -1,10 +1,9 @@
 package models
 
 import (
-	"crypto/rand"
-	"crypto/subtle"
+	"bytes"
+	"crypto/sha256"
 	"net/http"
-	"slices"
 	"time"
 
 	"github.com/metadata-driven/mdd"
@@ -49,46 +48,36 @@ func (u *User) SetAddress(v string) *User        { return mdd.SetAttr(u, "addres
 // func (u *User) OnCommit() {}
 // func (u *User) OnAfterCommit() {}
 
-const (
-	saltSize = 16
-	hashSize = 32
-)
-
-func passwordHash(password string, salt []byte) []byte {
-	return argon2.IDKey([]byte(password), salt, 3, 64*1024, 4, hashSize)
+func (ctx *Context) RegisterUser(login, password string) *User {
+	require(login != "", http.StatusUnprocessableEntity, "Login cannot be empty.")
+	return ctx.Users().Add().
+		SetLogin(login).
+		SetPassword(password)
 }
 
-// SetPassword stores a random salt followed by the Argon2id hash.
+func (ctx *Context) UserByLogin(login string) *User {
+	return ctx.Users().FindBy(Models.User.Login.Name(), login)
+}
+
+// SetPassword stores the Argon2id hash using a salt derived from the user UID.
 func (u *User) SetPassword(password string) *User {
-	if password == "" {
-		panic(mdd.NewHTTPError(http.StatusUnprocessableEntity, "Password cannot be empty."))
-	}
-	salt := make([]byte, saltSize)
-	rand.Read(salt)
-	return u.SetPasswordHash(append(salt, passwordHash(password, salt)...))
+	require(password != "", http.StatusUnprocessableEntity, "Password cannot be empty.")
+	return u.SetPasswordHash(u.passwordHash(password))
 }
 
 // CheckPassword returns false for accounts without a password.
 func (u *User) CheckPassword(password string) bool {
-	stored := u.PasswordHash()
-	if len(stored) != saltSize+hashSize || password == "" {
-		return false
-	}
-	hash := passwordHash(password, stored[:saltSize])
-	return subtle.ConstantTimeCompare(hash, stored[saltSize:]) == 1
+	hash := u.passwordHash(password)
+	return bytes.Equal(u.PasswordHash(), hash)
 }
 
-// Attrs excludes the password hash from editor forms.
-func (u *User) Attrs() []*mdd.Attribute {
-	return slices.DeleteFunc(u.Object.Attrs(), func(attr *mdd.Attribute) bool {
-		return attr.Meta() == Models.User.PasswordHash
-	})
+func (u *User) passwordHash(password string) []byte {
+	salt := sha256.Sum256([]byte(u.UID()))
+	return argon2.IDKey([]byte(password), salt[:], 3, 64*1024, 4, 32)
 }
 
-// Attr blocks direct access to the hash through the editor API.
-func (u *User) Attr(name string) *mdd.Attribute {
-	if name == Models.User.PasswordHash.Name() {
-		panic(mdd.NewHTTPError(http.StatusForbidden, "Passwords can only be changed in Go."))
+func require(ok bool, code int, err string) {
+	if !ok {
+		panic(mdd.NewHTTPError(code, err))
 	}
-	return u.Object.Attr(name)
 }

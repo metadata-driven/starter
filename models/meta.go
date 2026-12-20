@@ -19,16 +19,16 @@ var Models struct {
 	User struct {
 		meta.Model
 		Login        meta.Attribute
-		PasswordHash meta.Attribute
 		Name         meta.Attribute
 		Created      meta.Attribute
 		Type         meta.Attribute
+		PasswordHash meta.Attribute
 		Active       meta.Attribute
-		Ava          meta.Attribute
-		Bio          meta.Attribute
 		Language     meta.Attribute
 		Country      meta.Attribute
 		Address      meta.Attribute
+		Bio          meta.Attribute
+		Ava          meta.Attribute
 		ID           meta.Attribute
 	}
 	Country struct {

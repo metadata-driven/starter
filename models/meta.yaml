@@ -16,10 +16,11 @@ webeditor:
 
 sources:
   - name: main
-    conn: 'json:./starter.json'
+    conn: 'json:./profiles.json'
     # For PostgreSQL, add import _ "github.com/metadata-driven/mdd/driver/postgres"
     # in main.go and run go mod tidy.
-    # conn: 'postgres://starter@localhost:5432/starter'
+    # conn: 'postgres://user@localhost:5432/db'
+
   - name: files
     conn: 'file:./uploads'
 
@@ -29,6 +30,7 @@ models:
     set: users
     set_icon: users
     set_description: Profiles, roles and contact details
+
     to_title: '@{{login}}'
     to_description: '{{name}}'
     to_icon: '{{type.icon}}'
@@ -38,11 +40,8 @@ models:
         type: string(25)
         index: unique
 
-      - name: password_hash
-        title: Password hash
-        type: binary(48)
-
       - name: name
+        title: User name
         type: string(50)
 
       - name: created
@@ -54,58 +53,42 @@ models:
         default_value: user
         items:
           - name: user
-            id: 1
             title: User
             icon: 👤
           - name: admin
-            id: 2
             title: Administrator
             icon: 👑
 
+      - name: password_hash
+        title: Password hash
+        type: binary(32)
+
       - name: active
         type: bool
-        default_value: true
-
-      - name: ava
-        title: Avatar
-        type: file
-        source: files
-
-      - name: bio
-        title: Bio
-        type: string
-        multiline: true
 
       - name: language
         type: enum
         default_value: en
         items:
           - name: en
-            id: 1
             title: English
             icon: 🇬🇧
           - name: ru
-            id: 2
             title: Русский
             icon: 🇷🇺
           - name: zh
-            id: 3
             title: 中文
             icon: 🇨🇳
           - name: ja
-            id: 4
             title: 日本語
             icon: 🇯🇵
           - name: es
-            id: 5
             title: Español
             icon: 🇪🇸
           - name: fr
-            id: 6
             title: Français
             icon: 🇫🇷
           - name: de
-            id: 7
             title: Deutsch
             icon: 🇩🇪
 
@@ -115,17 +98,25 @@ models:
 
       - name: address
         type: string
+
+      - name: bio
+        title: Bio
+        type: string
         multiline: true
+
+      - name: ava
+        title: Avatar
+        type: file
+        source: files
 
   - name: country
     icon: globe
     set: countries
     set_description: Country codes, names and flags
-    to_title: '{{title}}'
-    to_icon: '{{icon}}'
 
     attrs:
       - name: code
+        title: ISO
         type: string(2)
         index: unique
 

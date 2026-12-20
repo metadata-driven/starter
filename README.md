@@ -21,10 +21,10 @@ a login, write a short bio and choose a language and country. Save the profile,
 then open **Countries** to edit a country name or flag.
 
 The generated models and editor assets are included. The first run downloads
-Go modules and creates `starter.json` in the working directory. Avatars go in
+Go modules and creates `profiles.json` in the working directory. Avatars go in
 `uploads/`. Git ignores both paths. No database server is required.
 
-> The editor listens on the loopback interface and has no sign-in screen.
+> By default, the editor listens on the loopback interface without authentication.
 > Keep it local. User passwords are for your application and do not restrict
 > access to the editor.
 
@@ -32,15 +32,16 @@ Go modules and creates `starter.json` in the working directory. Avatars go in
 
 | Model | Fields |
 | --- | --- |
-| `User` | `login`, `password_hash`, `name`, `created`, `type`, `active`, `ava`, `bio`, `language`, `country`, `address` |
+| `User` | `login`, `name`, `created`, `type`, `password_hash`, `active`, `language`, `country`, `address`, `bio`, `ava` |
 | `Country` | `code`, `title`, `icon` |
 
 [models/app_init.go](models/app_init.go) contains the startup code and data
 for 249 countries and territories. It fills the list only when empty.
-You can delete this file after the first successful run. Existing countries
-stay in the database and new databases will start with an empty list.
+After the first successful run, you can delete this file and remove
+`check(app.Init())` from [main.go](main.go). Existing countries stay in the
+database and new databases will start with an empty list.
 
-New users are active and have type `user` by default. MDD fills `created`
+New users are inactive and have type `user` by default. MDD fills `created`
 on the first write. The `admin` enum value is available as
 `models.Enums.User.Type.Admin`. Your application decides what each type can do.
 
@@ -55,39 +56,38 @@ before the editor starts. The example uses the default country list and
 preserves any changes you make to the profile on later runs.
 
 ```go
-if err := app.Execute(nil, func(ctx *models.Context) {
+check(app.Execute(nil, func(ctx *models.Context) {
     alice := ctx.Users().FindOrAddBy("login", "alice")
     if alice.IsNew() {
         uk := ctx.Countries().Filter("code", "GB").MustFind()
         alice.SetName("Alice").SetCountry(uk).SetAddress("London")
         alice.SetBio("I collect old maps.\nI live in London.")
     }
-}); err != nil {
-    return err
-}
+}))
 ```
 
 ## Manage passwords from Go
 
-Profiles start without a password. The editor hides the hash and rejects
-password changes through its API. To set or change a password, pass it to
-`SetPassword` inside a write transaction. For example, add this function to
-[main.go](main.go) and call it for an existing login.
+Call `ctx.RegisterUser(login, password)` inside a write transaction to create
+a profile with a password. To change it later, call `user.SetPassword(password)`.
+
+[UserByLogin](models/user.go) returns `nil` when no profile matches. You can
+check a password in a read-only transaction.
 
 ```go
-func setPassword(app *models.App, login, password string) error {
-    return app.Execute(nil, func(ctx *models.Context) {
-        user := ctx.Users().Filter("login", login).MustFind()
-        user.SetPassword(password)
+func checkPassword(app *models.App, login, password string) (bool, error) {
+    var valid bool
+    err := app.ExecuteReadOnly(nil, func(ctx *models.Context) {
+        user := ctx.UserByLogin(login)
+        valid = user != nil && user.CheckPassword(password)
     })
+    return valid, err
 }
 ```
 
-Use `user.CheckPassword(candidate)` inside a transaction to verify a password.
-It returns `false` if the user has no password. [SetPassword](models/user.go)
-rejects empty passwords, generates a fresh 16-byte salt and stores it with
-the 32-byte Argon2id hash in `password_hash`. Pass the password directly to
-`SetPassword` and `CheckPassword`. Both methods handle hashing internally.
+The example derives the salt from the user UID and stores the 32-byte
+Argon2id hash in `password_hash`. The editor has direct access to this
+binary field. Use `SetPassword` in Go to hash a new password before storing it.
 
 ## Make it yours
 

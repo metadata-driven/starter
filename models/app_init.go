@@ -1,6 +1,7 @@
 package models
 
-// You can delete this file after the first successful run.
+// After the first successful run, you can delete this file.
+// Also remove the check(app.Init()) line from main.go.
 // The countries stay in the database. New databases will start empty.
 
 // Init seeds an empty country list and preserves later edits.

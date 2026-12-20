@@ -8,25 +8,21 @@ import (
 )
 
 func main() {
-	if err := run(); err != nil {
-		log.Fatal(err)
-	}
-}
 
-func run() error {
 	app, err := models.NewApp()
-	if err != nil {
-		return err
-	}
+	check(err)
 	defer app.Close()
 
-	if initializer, ok := any(app).(interface{ Init() error }); ok {
-		if err := initializer.Init(); err != nil {
-			return err
-		}
-	}
+	check(app.Init())
 
+	// web editor
 	const addr = "127.0.0.1:8080"
 	log.Print("Open http://" + addr)
-	return editor.ListenAndServe(app, addr)
+	check(editor.ListenAndServe(app, addr))
+}
+
+func check(err error) {
+	if err != nil {
+		log.Fatal(err)
+	}
 }
