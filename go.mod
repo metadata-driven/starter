@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/metadata-driven/editor v0.0.0-20261215130344-9144abf10dd0
-	github.com/metadata-driven/mdd v0.0.0-20261215195230-4eb847ffb4f5
+	github.com/metadata-driven/mdd v0.0.0-20261220050500-b7d51e2b8102
 	golang.org/x/crypto v0.62.0
 )
 

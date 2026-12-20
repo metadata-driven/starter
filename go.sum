@@ -10,8 +10,8 @@ github.com/goldic/xtpl v0.0.0-20261204131050-0ab4904e6357 h1:m51lnHgq2Y66pMxLOeg
 github.com/goldic/xtpl v0.0.0-20261204131050-0ab4904e6357/go.mod h1:3lew+XsFwKjXfKg7UqR+B6byoaDK3pXsvrijgwf7GiU=
 github.com/metadata-driven/editor v0.0.0-20261215130344-9144abf10dd0 h1:bP4VpHa6cwkFdh4FMsBlNzIu5Gqigv0vPf9bv9VlVCE=
 github.com/metadata-driven/editor v0.0.0-20261215130344-9144abf10dd0/go.mod h1:+FilKlmtrfsdVB4J6YuFqtZbgv2gbA8eyYTNstWtnd0=
-github.com/metadata-driven/mdd v0.0.0-20261215195230-4eb847ffb4f5 h1:lmPH+NV3lEpSs7I8nLLxMgXETzZGriwqlKNc42v7WxE=
-github.com/metadata-driven/mdd v0.0.0-20261215195230-4eb847ffb4f5/go.mod h1:KrLo6PoK1u/W/ajvUyFdWinUpgNWthQBwbnXjNVaaWc=
+github.com/metadata-driven/mdd v0.0.0-20261220050500-b7d51e2b8102 h1:aWSC2HWJH5YHeGSBy9A8NUTPs1iI/hWB+I8hBmjqSWs=
+github.com/metadata-driven/mdd v0.0.0-20261220050500-b7d51e2b8102/go.mod h1:TRwax01ZXgY+OW6BbO1rVYccl7PKcHssUGq+J4UE/Tg=
 golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
 golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
 golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=

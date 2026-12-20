@@ -17,7 +17,8 @@ webeditor:
 sources:
   - name: main
     conn: 'json:./starter.json'
-    # PostgreSQL requires a registered MDD driver.
+    # For PostgreSQL, add import _ "github.com/metadata-driven/mdd/driver/postgres"
+    # in main.go and run go mod tidy.
     # conn: 'postgres://starter@localhost:5432/starter'
   - name: files
     conn: 'file:./uploads'
