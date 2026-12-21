@@ -68,27 +68,27 @@ models:
 
       - name: language
         type: enum
-        default_value: en
+        default_value: EN
         items:
-          - name: en
+          - name: EN
             title: English
             icon: 🇬🇧
-          - name: ru
+          - name: RU
             title: Русский
             icon: 🇷🇺
-          - name: zh
+          - name: ZH
             title: 中文
             icon: 🇨🇳
-          - name: ja
+          - name: JA
             title: 日本語
             icon: 🇯🇵
-          - name: es
+          - name: ES
             title: Español
             icon: 🇪🇸
-          - name: fr
+          - name: FR
             title: Français
             icon: 🇫🇷
-          - name: de
+          - name: DE
             title: Deutsch
             icon: 🇩🇪
 

@@ -49,13 +49,13 @@ var Enums struct {
 		}
 		Language struct {
 			meta.Enum
-			En meta.EnumItem
-			Ru meta.EnumItem
-			Zh meta.EnumItem
-			Ja meta.EnumItem
-			Es meta.EnumItem
-			Fr meta.EnumItem
-			De meta.EnumItem
+			EN meta.EnumItem
+			RU meta.EnumItem
+			ZH meta.EnumItem
+			JA meta.EnumItem
+			ES meta.EnumItem
+			FR meta.EnumItem
+			DE meta.EnumItem
 		}
 	}
 } // mdd:generated

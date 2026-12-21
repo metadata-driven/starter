@@ -45,9 +45,10 @@ New users are inactive and have type `user` by default. MDD fills `created`
 on the first write. The `admin` enum value is available as
 `models.Enums.User.Type.Admin`. Your application decides what each type can do.
 
-The `language` enum defaults to 🇬🇧 English. The editor also offers
-🇷🇺 Русский, 🇨🇳 中文, 🇯🇵 日本語, 🇪🇸 Español, 🇫🇷 Français and 🇩🇪 Deutsch.
-To select Japanese in Go, call `user.SetLanguage(models.Enums.User.Language.Ja)`.
+The `language` enum defaults to 🇬🇧 English (`EN`). The editor also offers
+🇷🇺 Русский (`RU`), 🇨🇳 中文 (`ZH`), 🇯🇵 日本語 (`JA`), 🇪🇸 Español (`ES`),
+🇫🇷 Français (`FR`) and 🇩🇪 Deutsch (`DE`).
+To select Japanese in Go, call `user.SetLanguage(models.Enums.User.Language.JA)`.
 
 ## Create a profile from Go
 
