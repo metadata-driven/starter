@@ -3,8 +3,8 @@ module github.com/metadata-driven/starter
 go 1.26.0
 
 require (
-	github.com/metadata-driven/editor v0.0.0-20261221112702-51f6204a87c0
-	github.com/metadata-driven/mdd v0.0.0-20261221175329-9f3a1739daa5
+	github.com/metadata-driven/editor v0.0.0-20261221175949-7fdc10342781
+	github.com/metadata-driven/mdd v0.0.0-20261221175823-28e487258ba7
 	golang.org/x/crypto v0.62.0
 )
 
