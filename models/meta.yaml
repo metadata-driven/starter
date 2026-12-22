@@ -55,6 +55,7 @@ models:
           - name: user
             title: User
             icon: 👤
+
           - name: admin
             title: Administrator
             icon: 👑
@@ -73,21 +74,27 @@ models:
           - name: EN
             title: English
             icon: 🇬🇧
+
           - name: RU
             title: Русский
             icon: 🇷🇺
+
           - name: ZH
             title: 中文
             icon: 🇨🇳
+
           - name: JA
             title: 日本語
             icon: 🇯🇵
+
           - name: ES
             title: Español
             icon: 🇪🇸
+
           - name: FR
             title: Français
             icon: 🇫🇷
+
           - name: DE
             title: Deutsch
             icon: 🇩🇪
